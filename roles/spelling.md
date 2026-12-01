@@ -1,5 +1,5 @@
 ---
-model: Provider:Pro
+model: Provider:Standard
 temperature: 0.4
 
 ---
