@@ -2,8 +2,8 @@
 
 # @describe Stage the file or directory for commit.
 # @option --path! The path of the file or directory
-# @flag --unstage Unstage the the file or directory
-# Underlying command: `git add`
+# @flag --unstage Unstage the file or directory
+# Underlying command: `git add` or `git restore --staged`
 # @env LLM_OUTPUT=/dev/stdout The output path
 
 git_add() {

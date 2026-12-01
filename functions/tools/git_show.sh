@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# @describe Show Git commit informations.
+# @describe Show Git commit information.
 # @option --id Optional commit id
 # Underlying command: `git show`
 # @env LLM_OUTPUT=/dev/stdout The output path

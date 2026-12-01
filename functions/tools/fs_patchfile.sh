@@ -33,9 +33,9 @@ fs_patchfile() {
     if [ -f "${argc_path}" ]; then
 		patch_cmd=(patch -f -l -p1 -F 10 -r - -i - -o - "${argc_path}")
 
-		# Trailing new lines are stipped when capturing command outputs
+		# Trailing new lines are stripped when capturing command outputs
 		# This is not wished when manipulating file content,
-		# we workaround by printing "." at the end, then remove it.
+		# we work around this by printing "." at the end, then removing it.
 		if ! new_content="$(printf "%s" "${argc_content}" | "${patch_cmd[@]}" 2>/dev/null && printf ".")"; then
 			error_msg="$(printf "%s" "${argc_content}" | "${patch_cmd[@]}" 2>&1 >/dev/null)"
 

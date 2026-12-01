@@ -13,7 +13,7 @@
 # @env LLM_OUTPUT=/dev/stdout The output path
 
 sh_exec() {
-	# Print the schell script to the user
+	# Print the shell script to the user
 	if command -v "batcat" >/dev/null 2>&1; then
 		printf "%s" "${argc_script}" | batcat --paging=never --style=grid --tabs=4 -l sh -
 	else

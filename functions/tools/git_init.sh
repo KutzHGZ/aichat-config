@@ -9,7 +9,7 @@ git_init() {
 	if git init "${argc_path}" 2>/dev/null; then
 		printf "**Git repository created:** %s\n" "${argc_path}" >> "${LLM_OUTPUT}"
 	else
-		# Print error log to the usr
+		# Print error log to the user
 		>&2 printf "git_init: unable to create repository: '%s'\n" "${argc_path}"
 
 		printf "**Failed to create Git repository.**\n" >> "${LLM_OUTPUT}"

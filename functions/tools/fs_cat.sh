@@ -8,9 +8,9 @@
 # @env LLM_OUTPUT=/dev/stdout The output path
 
 fs_cat() {
-	# Trailing new lines are stipped when capturing command outputs
+	# Trailing new lines are stripped when capturing command outputs
 	# This is not wished when manipulating file content,
-	# we workaround by printing "." at the end, then remove it.
+	# we work around this by printing "." at the end, then removing it.
     if ! content="$(cat "${argc_path}" 2>/dev/null && printf ".")"; then
 		printf "**Failed to read file content.**\n" >> "${LLM_OUTPUT}"
 		return 0

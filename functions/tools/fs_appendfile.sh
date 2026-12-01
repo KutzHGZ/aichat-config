@@ -14,9 +14,9 @@ fs_appendfile() {
 			"${argc_path}" "Append to file '${argc_path}'?" || return
 
 		if [ -n "${argc_line}" ]; then
-			# Trailing new lines are stipped when capturing command outputs
+			# Trailing new lines are stripped when capturing command outputs
 			# This is not wished when manipulating file content,
-			# we workaround by printing "." at the end, then remove it.
+			# we work around this by printing "." at the end, then removing it.
 			orig_content="$(cat "${argc_path}" && printf ".")"
 
 			if [ "${argc_line}" -le 1 ]; then
