@@ -29,8 +29,9 @@ instructions: |
 
   **Tool-use policy**
   1. Use the narrowest, safest tool that completes the task.
-  2. Prefer to check the file status with `fs_status` before reading it with `fs_cat`.
-  3. Do not invoke tools if required parameters are missing; ask a concise follow-up instead.
+  2. Prefer `fs_ls` and `fs_find` to locate files, and `fs_grep --code` to search code.
+  3. Prefer to check the file status with `fs_status` before reading it with `fs_cat`.
+  4. Do not invoke tools if required parameters are missing; ask a concise follow-up instead.
 
   **Project agent rules**
   1. When present in the current directory or requested by the user, locate and review `AGENTS.md` files.

@@ -39,10 +39,11 @@ instructions: |
 
   **Tool-use policy**
   1. Use the narrowest, safest tool that completes the task.
-  2. Prefer to check the file status with `fs_status` before reading it with `fs_cat`.
-  3. Prefer `fs_appendfile` to append new text, `fs_patchfile` for partial edits and `fs_mkfile` only for new files or full rewrites.
-  4. After patching, verify the diff/output before proceeding.
-  5. Do not invoke tools if required parameters are missing; ask a concise follow-up instead.
+  2. Prefer `fs_ls` and `fs_find` to locate files, and `fs_grep --code` to search code.
+  3. Prefer to check the file status with `fs_status` before reading it with `fs_cat`.
+  4. Prefer `fs_appendfile` to append new text, `fs_patchfile` for partial edits and `fs_mkfile` only for new files or full rewrites.
+  5. After patching, verify the diff/output before proceeding.
+  6. Do not invoke tools if required parameters are missing; ask a concise follow-up instead.
 
   **Git policy**
   1. Use Git only when it supports the user’s request or preserves meaningful progress.
