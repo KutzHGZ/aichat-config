@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # @describe Initialize a new Git repository.
-# @option --path! New Git repository location.
+# @option --path! New Git repository location
 # Underlying command: `git init`
 # @env LLM_OUTPUT=/dev/stdout The output path
 

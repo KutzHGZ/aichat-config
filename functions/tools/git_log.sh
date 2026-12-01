@@ -2,17 +2,19 @@
 
 # @describe List Git commit history.
 # @option --path Optional path to narrow the history
+# @option --chdir Optional directory to run from
 # @option --num <INT> Optional number of commit to output
-# Underlying command: `git log`
+# Underlying command: `git -C log -n`
 # @env LLM_OUTPUT=/dev/stdout The output path
 
 git_log() {
+	chdir_opt=(${argc_chdir:+-C "${argc_chdir}"})
 	num_opt=(${argc_num:+-n "${argc_num}"})
 
 	if [ -n "${argc_path}" ]; then
-		log="$(git log --pretty=oneline "${num_opt[@]}" -- "${argc_path}" 2>/dev/null)"
+		log="$(git "${chdir_opt[@]}" log --pretty=oneline "${num_opt[@]}" -- "${argc_path}" 2>/dev/null)"
 	else
-		log="$(git log --pretty=oneline "${num_opt[@]}" 2>/dev/null)"
+		log="$(git "${chdir_opt[@]}" log --pretty=oneline "${num_opt[@]}" 2>/dev/null)"
 	fi
 
 	if [ -n "${log}" ]; then

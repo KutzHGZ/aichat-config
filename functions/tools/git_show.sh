@@ -2,14 +2,17 @@
 
 # @describe Show Git commit information.
 # @option --id Optional commit id
-# Underlying command: `git show`
+# @option --chdir Optional directory to run from
+# Underlying command: `git -C show`
 # @env LLM_OUTPUT=/dev/stdout The output path
 
 git_show() {
+	chdir_opt=(${argc_chdir:+-C "${argc_chdir}"})
+
 	if [ -n "${argc_id}" ]; then
-		show="$(git show "${argc_id}" 2>/dev/null)"
+		show="$(git "${chdir_opt[@]}" show "${argc_id}" 2>/dev/null)"
 	else
-		show="$(git show 2>/dev/null)"
+		show="$(git "${chdir_opt[@]}" show 2>/dev/null)"
 	fi
 
 	if [ -n "${show}" ]; then

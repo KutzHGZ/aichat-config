@@ -2,14 +2,17 @@
 
 # @describe Display working-tree unstaged changes as a patch block.
 # @option --path Optional path to narrow the working tree
-# Underlying command: `git diff`
+# @option --chdir Optional directory to run from
+# Underlying command: `git -C diff`
 # @env LLM_OUTPUT=/dev/stdout The output path
 
 git_diff() {
+	chdir_opt=(${argc_chdir:+-C "${argc_chdir}"})
+
 	if [ -n "${argc_path}" ]; then
-		gtdiff="$(git diff -- "${argc_path}" 2>/dev/null)"
+		gtdiff="$(git "${chdir_opt[@]}" diff -- "${argc_path}" 2>/dev/null)"
 	else
-		gtdiff="$(git diff 2>/dev/null)"
+		gtdiff="$(git "${chdir_opt[@]}" diff 2>/dev/null)"
 	fi
 
 	if [ -n "${gtdiff}" ]; then

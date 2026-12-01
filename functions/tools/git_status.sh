@@ -2,14 +2,17 @@
 
 # @describe Display working-tree file statuses from `HEAD`.
 # @option --path Optional path to narrow the working tree
-# Underlying command: `git status -s`
+# @option --chdir Optional directory to run from
+# Underlying command: `git -C status -s`
 # @env LLM_OUTPUT=/dev/stdout The output path
 
 git_status() {
+	chdir_opt=(${argc_chdir:+-C "${argc_chdir}"})
+
 	if [ -n "${argc_path}" ]; then
-		status="$(git status -s -- "${argc_path}" 2>/dev/null)"
+		status="$(git "${chdir_opt[@]}" status -s -- "${argc_path}" 2>/dev/null)"
 	else
-		status="$(git status -s 2>/dev/null)"
+		status="$(git "${chdir_opt[@]}" status -s 2>/dev/null)"
 	fi
 
 	if [ -n "${status}" ]; then

@@ -2,7 +2,8 @@
 
 # @describe Create a new commit.
 # @option --message! The commit message
-# Underlying command: `git commit -m`
+# @option --chdir Optional directory to run from
+# Underlying command: `git -C commit -m`
 #
 # Here is a template of a conventional commit message:
 # <type>(scope): Small one line description [optional:, #task-id]
@@ -14,8 +15,10 @@
 # @env LLM_OUTPUT=/dev/stdout The output path
 
 git_commit() {
-	if git commit -m "${argc_message}" 2>/dev/null; then
-		printf "**Commit created with id:** %s\n" "$(git rev-parse HEAD)" >> "${LLM_OUTPUT}"
+	chdir_opt=(${argc_chdir:+-C "${argc_chdir}"})
+
+	if git "${chdir_opt[@]}" commit -m "${argc_message}" 2>/dev/null; then
+		printf "**Commit created with id:** %s\n" "$(git "${chdir_opt[@]}" rev-parse HEAD)" >> "${LLM_OUTPUT}"
 	else
 		printf "**Failed to create commit.**\n" >> "${LLM_OUTPUT}"
 	fi

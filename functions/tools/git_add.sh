@@ -1,26 +1,31 @@
 #!/usr/bin/env bash
 
-# @describe Stage the file or directory for commit.
+# @describe Add (stage) the file or directory for commit.
 # @option --path! The path of the file or directory
-# @flag --unstage Unstage the file or directory
-# Underlying command: `git add` or `git restore --staged`
+# @option --chdir Optional directory to run from
+# @flag --unstage Restore (unstage) the file or directory
+# Underlying command: `git -C add` or `git -C restore --staged`
 # @env LLM_OUTPUT=/dev/stdout The output path
 
 git_add() {
-	if git add -- "${argc_path}" 2>/dev/null; then
-		printf "**Staged:** %s\n" "${argc_path}" >> "${LLM_OUTPUT}"
+	chdir_opt=(${argc_chdir:+-C "${argc_chdir}"})
+
+	if git "${chdir_opt[@]}" add -- "${argc_path}" 2>/dev/null; then
+		printf "**Added (staged):** %s\n" "${argc_path}" >> "${LLM_OUTPUT}"
 	else
-		printf "**Failed to stage:** %s\n" "${argc_path}" >> "${LLM_OUTPUT}"
+		printf "**Failed to add (stage):** %s\n" "${argc_path}" >> "${LLM_OUTPUT}"
 	fi
 
 	return 0
 }
 
 git_restore_staged() {
-	if git restore --staged -- "${argc_path}" 2>/dev/null; then
-		printf "**Unstaged:** %s\n" "${argc_path}" >> "${LLM_OUTPUT}"
+	chdir_opt=(${argc_chdir:+-C "${argc_chdir}"})
+
+	if git "${chdir_opt[@]}" restore --staged -- "${argc_path}" 2>/dev/null; then
+		printf "**Restore (unstaged):** %s\n" "${argc_path}" >> "${LLM_OUTPUT}"
 	else
-		printf "**Failed to unstage:** %s\n" "${argc_path}" >> "${LLM_OUTPUT}"
+		printf "**Failed to restore (unstage):** %s\n" "${argc_path}" >> "${LLM_OUTPUT}"
 	fi
 
 	return 0
